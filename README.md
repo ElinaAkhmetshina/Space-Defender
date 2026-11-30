@@ -12,6 +12,8 @@ Shooting and reloading mechanic.
 Three different enemies - Walker, Speedster, Flyer.
 Three levels - Tutorial, Boss, Endless - with different goals - survive for a set period of time or get as much score as possible.
 Saving progress system.
+Effects and particles.
+Stable FPS at 30-60.
 
 
 Links:
@@ -28,7 +30,9 @@ Kenney blaster kit:
 https://kenney.nl/assets/blaster-kit
 
 Environment assets:
-None yet
+Ultimate Modular Sci-fi pack (by @Quaternius):
+https://quaternius.com/packs/ultimatemodularscifi.html
+License: CC0 1.0 Universal (CC0 1.0)
 
 Sound assets:
 Abrar - Cosmic Music Pack:

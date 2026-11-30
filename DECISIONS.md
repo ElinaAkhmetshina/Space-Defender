@@ -35,3 +35,24 @@ Assignment 12
 2026-11-24  Did a stupid mistake - my slider event had a SET Save Ref with an empty value, which would erase the save data in memory - AI helped me find the issue and removed it and only set the volume on Save Ref.
 2026-11-24  Sliders did not change the sound - pushing SM_Volumes once in Event Init was not reliable; AI helped me moved Push Sound Mix Modifier to the end of ApplyVolumes.
 2026-11-25  Asked the agent to help with packaging the project as APK.
+
+Assignment 13
+Added events with effects:
+1) enemy hit (sparks + white flash);
+2) enemy killed (dissolve + hit stop);
+3) player hurt (shake + red pulse + hit stop);
+4) shooting (muzzle flash);
+5) Flyer orb (glow via Bloom);
+6) level complete (Victory pop)
+A used shader two: M_HitFlash (Unreal's version of the Lerp-to-white flash, via a parameter) and M_Monsters_Dissolve (noise + cut + glowing HDR edge)
+Particles: NS_HitSparks and NS_MuzzleFlash - a single burst, short lifetime, fade and shrink, auto-destroy
+Post Process Volume: Bloom, Color Grading, Vignette (light values, Mobile HDR on)
+Screen shake: CS_PlayerHurt: 0.2 s, small amplitude
+Hit stop: Global Time Dilation 0.05 for 0.05 s real time, with a guard against stacking
+No memory leaks	one material copy per enemy (created once), not per hit. Effects auto-destroy, FPS is stable at 30-60.
+
+AI Controll:
+2026-11-29  Asked the agent what Unreal Engine's tools correcpond to the needed from Unity.
+2026-11-30  Built NS_HitSparks from the Directional Burst template (burst once, 20 sparks, 0.2-0.5 s, HDR orange, fade and shrink). Removed the template's ribbon emitter to save performance on the phone.
+2026-11-30  AI helped me with hit stop: Delay is slowed by time dilation, so the delay is 0.05s*0.05 dilation; an IsFrozen guard prevents stacking. Only on the killing shot and on losing a heart, not on every hit.
+2026-11-30  Helped me add the console commands for showing FPS in the game.
