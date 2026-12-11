@@ -248,7 +248,37 @@ void UAdMobLibrary::ShowRewardedAd()
 	}
 #endif
 }
+static bool CallAdMobStaticBool(const char* MethodName)
+{
+#if PLATFORM_ANDROID
+	if (JNIEnv* Env = FAndroidApplication::GetJavaEnv())
+	{
+		jclass Class = FAndroidApplication::FindJavaClass("com/epicgames/unreal/AdMobHelper");
+		if (Class != nullptr)
+		{
+			bool bResult = false;
+			jmethodID Method = Env->GetStaticMethodID(Class, MethodName, "()Z");
+			if (Method != nullptr)
+			{
+				bResult = (bool)Env->CallStaticBooleanMethod(Class, Method);
+			}
+			Env->DeleteLocalRef(Class);
+			return bResult;
+		}
+	}
+#endif
+	return false;
+}
 
+bool UAdMobLibrary::ConsumeRewardEarned()
+{
+	return CallAdMobStaticBool("consumeRewardEarned");
+}
+
+bool UAdMobLibrary::ConsumeRewardedAdClosed()
+{
+	return CallAdMobStaticBool("consumeRewardedAdClosed");
+}
 void UAdMobLibrary::SetTestDeviceId(const FString& DeviceId)
 {
 	ADMOB_LOG("SetTestDeviceId called with DeviceId: %s", *DeviceId);
