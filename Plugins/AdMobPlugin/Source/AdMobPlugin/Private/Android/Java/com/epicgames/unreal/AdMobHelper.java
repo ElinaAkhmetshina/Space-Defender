@@ -37,6 +37,8 @@ public class AdMobHelper {
     private static boolean isInitialized = false;
     private static boolean useTestAds = true;
     private static String testDeviceId = "";
+    private static volatile boolean rewardEarned = false;
+    private static volatile boolean rewardedClosed = false;
     
     // Test Ad Unit IDs from Google
     private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
@@ -296,6 +298,7 @@ public class AdMobHelper {
                                     public void onAdDismissedFullScreenContent() {
                                         Log.d(TAG, "Rewarded ad dismissed");
                                         rewardedAd = null;
+                                        rewardedClosed = true;
                                     }
                                     
                                     @Override
@@ -344,10 +347,12 @@ public class AdMobHelper {
             @Override
             public void run() {
                 try {
-                    if (rewardedAd != null) {
+                     if (rewardedAd != null) {
+                        rewardEarned = false;
+                        rewardedClosed = false;
                         rewardedAd.show(activity, rewardItem -> {
                             Log.d(TAG, "User earned reward: " + rewardItem.getAmount() + " " + rewardItem.getType());
-                            // Here you could call back to Unreal to give the reward
+                            rewardEarned = true;
                         });
                         Log.d(TAG, "Showing rewarded ad");
                     } else {
@@ -359,5 +364,16 @@ public class AdMobHelper {
                 }
             }
         });
+    }
+    public static boolean consumeRewardEarned() {
+        boolean r = rewardEarned;
+        rewardEarned = false;
+        return r;
+    }
+
+    public static boolean consumeRewardedAdClosed() {
+        boolean r = rewardedClosed;
+        rewardedClosed = false;
+        return r;
     }
 }
