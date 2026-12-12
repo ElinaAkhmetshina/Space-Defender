@@ -1,19 +1,24 @@
 # Space-Defender
+Torch Studio
+By Elina Akhmetshina & Renata Akhmetshina
 
 Space Defender game on Unreal Engine for Game Development course
 A mobile tower-defense/shooter game, made on Unreal Engine 5.8 with Blueprints.
 
-
+Akhmetshina Elina - Lead / Enemies + AI + Logic + UI + Save + Sound + Effects + Settings + Language + Adds
+Akhmetshina Renata - Player + Controls + Enemies + AI + Balance + Settings + Language + Performance + Power-ups 
 
 This game has:
 Custom touch joystick, clickable menus, and HUD.
 HUD - adapts to the screen size and includes safe zone.
 Shooting and reloading mechanic. 
-Three different enemies - Walker, Speedster, Flyer.
+Four different enemies - Walker, Speedster, Flyer and Boss.
 Three levels - Tutorial, Boss, Endless - with different goals - survive for a set period of time or get as much score as possible.
 Saving progress system.
 Effects and particles.
 Stable FPS at 30-60.
+Three Languages - English, Russian, Kazakh
+Privacy Policy
 
 
 Links:
@@ -60,3 +65,6 @@ Success, Level Up & Reward Sounds (by Qvantor):
 https://qvantor.itch.io/success-level-up-reward-sounds
 CC0 1.0 Universal (Public Domain Dedication)
 https://creativecommons.org/publicdomain/zero/1.0/
+
+Font Labor Union (Copyright © 2018 by Tom McAuliffe. All rights reserved.):
+https://fonts-online.ru/fonts/labor-union

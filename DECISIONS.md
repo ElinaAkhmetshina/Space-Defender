@@ -56,3 +56,13 @@ AI Controll:
 2026-11-30  Built NS_HitSparks from the Directional Burst template (burst once, 20 sparks, 0.2-0.5 s, HDR orange, fade and shrink). Removed the template's ribbon emitter to save performance on the phone.
 2026-11-30  AI helped me with hit stop: Delay is slowed by time dilation, so the delay is 0.05s*0.05 dilation; an IsFrozen guard prevents stacking. Only on the killing shot and on losing a heart, not on every hit.
 2026-11-30  Helped me add the console commands for showing FPS in the game.
+
+Final
+With Renata Akhmetshina!
+
+AI controll:
+2026-12-09 The free AdMob plugin is only listed for UE 5.7 on Fab. So, Agents helped me with installation using version 5.7 to get the files,then agent edited the .uplugin (Installed: false, EngineVersion 5.8.0, PlatformAllowList Android + Win64).
+2026-12-11  The plugin had no reward callback. Added one: a flag set in AdMobHelper.java's onUserEarnedReward, read through new C++ nodes ConsumeRewardEarned / ConsumeRewardedAdClosed. The nodes only appeared after a full rebuild.
+2026-12-12  Asked help - On the phone the aim point was shifted sideways from the crosshair. So, AI Tried converting the crosshair position via viewport percentage, but printing the value showed wrong numbers. Didn't work. So, We reverted to Local To Viewport and turned off Use Display Cutout Region.
+
+Renata's AI Controll:
